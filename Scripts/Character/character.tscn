@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dl7hf6ipna00m"]
+
+[ext_resource type="Script" uid="uid://8kkf28g7iyx" path="res://Scripts/Player/player.gd" id="1_2vcaf"]
+[ext_resource type="Texture2D" uid="uid://h18fd2q6q6sj" path="res://Assets/Sprites/Characters/Double/character_yellow_idle.png" id="2_2vcaf"]
+[ext_resource type="Texture2D" uid="uid://cdgoua446srhg" path="res://Assets/Sprites/Characters/Double/character_yellow_hit.png" id="3_pknf3"]
+[ext_resource type="Texture2D" uid="uid://dfp8qsacfdk2a" path="res://Assets/Sprites/Characters/Double/character_yellow_jump.png" id="4_8spx5"]
+[ext_resource type="Texture2D" uid="uid://ce7k50v4yg3nn" path="res://Assets/Sprites/Characters/Double/character_yellow_walk_a.png" id="5_5loc0"]
+[ext_resource type="Texture2D" uid="uid://bl01xkhh1cw2" path="res://Assets/Sprites/Characters/Double/character_yellow_walk_b.png" id="6_bhv6d"]
+[ext_resource type="Script" uid="uid://cqlmrceemr62l" path="res://Scripts/Components/health_component.gd" id="7_o883w"]
+[ext_resource type="Script" uid="uid://daavqfdnpsxjn" path="res://Scripts/Character/state_machine.gd" id="8_rvwyl"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b6lhr"]
+radius = 45.0
+height = 98.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n2s8u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2vcaf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_pknf3")
+}],
+"loop": 1,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_8spx5")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_5loc0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_bhv6d")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="Character" type="CharacterBody2D" unique_id=1743711096]
+collision_layer = 2
+input_pickable = true
+script = ExtResource("1_2vcaf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1709366453]
+shape = SubResource("CapsuleShape2D_b6lhr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=343033489]
+position = Vector2(0, -14)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_n2s8u")
+animation = &"walk"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1275287730]
+script = ExtResource("7_o883w")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1556359495]
+script = ExtResource("8_rvwyl")
+metadata/_custom_type_script = "uid://daavqfdnpsxjn"
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="died" from="HealthComponent" to="." method="_on_died"]

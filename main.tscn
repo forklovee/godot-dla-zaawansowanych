@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://crmx6tx7rc1dl"]
+
+[ext_resource type="Texture2D" uid="uid://m5l0luc6sc3f" path="res://Assets/Sprites/Backgrounds/Double/background_solid_cloud.png" id="1_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://gcrsyxa6ncue" path="res://Assets/Sprites/Backgrounds/Default/background_fade_desert.png" id="2_lquwl"]
+[ext_resource type="Texture2D" uid="uid://b1lwoo2sa2jh4" path="res://Assets/Sprites/Tiles/Default/terrain_grass_block_center.png" id="3_7mycd"]
+[ext_resource type="Texture2D" uid="uid://c31ffklbeeijq" path="res://Assets/Sprites/Tiles/Default/terrain_grass_cloud_middle.png" id="4_272bh"]
+[ext_resource type="PackedScene" uid="uid://bisjfj7fx2dq1" path="res://Scripts/Player/player.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://bhcg3lk2hyndh" path="res://Scripts/Pickable/coin.tscn" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://cvobb2mnuhgam" path="res://Scripts/Platform/moving_platform.gd" id="7_272bh"]
+[ext_resource type="Texture2D" uid="uid://db0do2cpgtqp5" path="res://Assets/Sprites/Tiles/Double/bridge_logs.png" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://dl7hf6ipna00m" path="res://Scripts/Character/character.tscn" id="9_kek77"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b6lhr"]
+size = Vector2(1281, 235)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_33ajk"]
+size = Vector2(234, 643)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tkrlo"]
+size = Vector2(255, 53)
+
+[node name="main" type="Node2D" unique_id=1152665827]
+
+[node name="BackgroundSolidCloud" type="Sprite2D" parent="." unique_id=633018798]
+position = Vector2(633.50006, 436.75)
+scale = Vector2(3.3496096, 1.7275391)
+texture = ExtResource("1_1bvp3")
+metadata/_edit_lock_ = true
+
+[node name="BackgroundFadeDesert" type="Sprite2D" parent="." unique_id=1898308321]
+texture_repeat = 2
+position = Vector2(580, 350)
+scale = Vector2(1.8782201, 2.4414063)
+texture = ExtResource("2_lquwl")
+region_enabled = true
+region_rect = Rect2(0, 0, 854, 256)
+metadata/_edit_lock_ = true
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=983369013]
+position = Vector2(565, 653)
+metadata/_edit_lock_ = true
+
+[node name="TerrainDirtBlockCenter" type="Sprite2D" parent="Ground" unique_id=644112860]
+texture_repeat = 2
+position = Vector2(2, 1)
+texture = ExtResource("3_7mycd")
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 227)
+
+[node name="TerrainGrassCloudMiddle" type="Sprite2D" parent="Ground" unique_id=1602471729]
+texture_repeat = 2
+position = Vector2(1, -90)
+texture = ExtResource("4_272bh")
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1897022232]
+position = Vector2(2.5, -2.5)
+shape = SubResource("RectangleShape2D_b6lhr")
+
+[node name="Player" parent="." unique_id=1743711096 instance=ExtResource("5_lquwl")]
+position = Vector2(218, 425)
+
+[node name="SideBlockers" type="StaticBody2D" parent="." unique_id=1305391767]
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SideBlockers" unique_id=1450749376]
+position = Vector2(-116, 311.5)
+shape = SubResource("RectangleShape2D_33ajk")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="SideBlockers" unique_id=827229607]
+position = Vector2(1271, 312)
+shape = SubResource("RectangleShape2D_33ajk")
+
+[node name="MovingPlatform" type="AnimatableBody2D" parent="." unique_id=1790798535]
+position = Vector2(896, 377)
+script = ExtResource("7_272bh")
+
+[node name="Sprite2D" type="Sprite2D" parent="MovingPlatform" unique_id=75971654]
+texture_repeat = 2
+texture = ExtResource("8_5vw27")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatform" unique_id=1898658575]
+position = Vector2(-0.5, -4.5)
+shape = SubResource("RectangleShape2D_tkrlo")
+
+[node name="Character" parent="." unique_id=2017886772 instance=ExtResource("9_kek77")]
+position = Vector2(901, 261)
+
+[node name="Pickables" type="Node2D" parent="." unique_id=538503401]
+
+[node name="Coin" parent="Pickables" unique_id=1175902232 instance=ExtResource("6_7mycd")]
+position = Vector2(436, 456)
+
+[node name="Coin2" parent="Pickables" unique_id=1815782249 instance=ExtResource("6_7mycd")]
+position = Vector2(604, 456)
+
+[node name="Coin3" parent="Pickables" unique_id=1285678963 instance=ExtResource("6_7mycd")]
+position = Vector2(787, 456)

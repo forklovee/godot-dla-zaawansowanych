@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c4m8a4fiswq17"]
+
+[ext_resource type="Script" uid="uid://cbtst5d7c6wkx" path="res://Scripts/Explosion/explosion_area.gd" id="1_fo08e"]
+[ext_resource type="SpriteFrames" uid="uid://cumo8awg4twcd" path="res://Assets/Sprites/Explosion/explosion_frames.tres" id="1_h8i2a"]
+[ext_resource type="AudioStream" uid="uid://cuajydg3ikciu" path="res://Assets/Sounds/explosion.mp3" id="2_5jkws"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b6lhr"]
+radius = 50.0
+
+[node name="Explosion" type="Area2D" unique_id=1048366419]
+collision_layer = 0
+collision_mask = 15
+monitorable = false
+script = ExtResource("1_fo08e")
+
+[node name="Explosion" type="AudioStreamPlayer2D" parent="." unique_id=11257660]
+stream = ExtResource("2_5jkws")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=941546688]
+shape = SubResource("CircleShape2D_b6lhr")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1609849966]
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("1_h8i2a")
+animation = &"Explode"

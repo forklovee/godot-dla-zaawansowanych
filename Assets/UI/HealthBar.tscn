@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://ci418iaf8b262"]
+
+[ext_resource type="Script" uid="uid://cjgm3usoyuqb6" path="res://Assets/UI/health_bar.gd" id="1_xuk7x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b6lhr"]
+bg_color = Color(0.4212643, 0, 0.15802851, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+shadow_size = 1
+shadow_offset = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_33ajk"]
+bg_color = Color(1, 0, 0.32156864, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[node name="HeathBar" type="Control" unique_id=944216645]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_xuk7x")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=262458111]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -70.0
+offset_right = 50.0
+offset_bottom = -65.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_b6lhr")
+theme_override_styles/fill = SubResource("StyleBoxFlat_33ajk")
+value = 50.0
+show_percentage = false

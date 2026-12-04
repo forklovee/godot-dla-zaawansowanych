@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bisjfj7fx2dq1"]
+
+[ext_resource type="Script" uid="uid://cyh23d32mhyb" path="res://Scripts/Character/character.gd" id="1_w735d"]
+[ext_resource type="Texture2D" uid="uid://rcb2r1dcxcu3" path="res://Assets/Sprites/Characters/Double/character_beige_idle.png" id="2_w735d"]
+[ext_resource type="Texture2D" uid="uid://cu0esjcrhfyj5" path="res://Assets/Sprites/Characters/Double/character_beige_hit.png" id="3_vkoq3"]
+[ext_resource type="Texture2D" uid="uid://b2ahwse4dwlhl" path="res://Assets/Sprites/Characters/Double/character_beige_jump.png" id="4_tffgb"]
+[ext_resource type="Texture2D" uid="uid://bjjbaftou3f22" path="res://Assets/Sprites/Characters/Double/character_beige_walk_a.png" id="5_amgex"]
+[ext_resource type="Texture2D" uid="uid://ds3txaftlpfuy" path="res://Assets/Sprites/Characters/Double/character_beige_walk_b.png" id="6_kqoa6"]
+[ext_resource type="Script" uid="uid://cqlmrceemr62l" path="res://Scripts/Components/health_component.gd" id="7_w735d"]
+[ext_resource type="Script" uid="uid://daavqfdnpsxjn" path="res://Scripts/Character/state_machine.gd" id="8_amgex"]
+[ext_resource type="Script" uid="uid://co3y6w3wdehd6" path="res://Scripts/Character/States/default_state.gd" id="9_kqoa6"]
+[ext_resource type="Script" uid="uid://doom30potea3a" path="res://Scripts/Character/States/dash_state.gd" id="10_7kqpc"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b6lhr"]
+radius = 45.0
+height = 98.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b6lhr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_w735d")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_vkoq3")
+}],
+"loop": 1,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_tffgb")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_amgex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_kqoa6")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="Player" type="CharacterBody2D" unique_id=1743711096]
+collision_layer = 2
+script = ExtResource("1_w735d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1709366453]
+shape = SubResource("CapsuleShape2D_b6lhr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=343033489]
+position = Vector2(0, -14)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_b6lhr")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1275287730]
+script = ExtResource("7_w735d")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1556359495 node_paths=PackedStringArray("starting_state")]
+script = ExtResource("8_amgex")
+starting_state = NodePath("DefaultState")
+metadata/_custom_type_script = "uid://daavqfdnpsxjn"
+
+[node name="DefaultState" type="Node" parent="StateMachine" unique_id=1557339385]
+script = ExtResource("9_kqoa6")
+metadata/_custom_type_script = "uid://co3y6w3wdehd6"
+
+[node name="DashState" type="Node" parent="StateMachine" unique_id=1205390835]
+script = ExtResource("10_7kqpc")
+dash_speed = 800.0
+metadata/_custom_type_script = "uid://doom30potea3a"
+
+[connection signal="died" from="HealthComponent" to="." method="_on_died"]
